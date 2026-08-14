@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Mapa mental interativo e educacional sobre ditaduras militares na América Latina.">
+  <title>Ditadura Militar — Mapa Mental Histórico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading" class="loading-screen" aria-live="polite">
+    <div class="spinner"></div>
+    <p>Carregando mapa histórico...</p>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <strong>Arquivo do Autoritarismo</strong>
+        <small>MAPA MENTAL HISTÓRICO</small>
+      </div>
+    </div>
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <a href="#timeline">Linha do tempo</a>
+      <a href="#comparar">Comparar</a>
+      <a href="#glossario">Glossário</a>
+    </nav>
+    <button id="themeBtn" class="icon-btn" aria-label="Alternar tema">☼</button>
+    <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Abrir filtros">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="notice">
+      <span class="notice-icon" aria-hidden="true">ⓘ</span>
+      <p><strong>Aviso educacional:</strong> este conteúdo tem finalidade histórica e educacional. O estudo de ditaduras é apresentado de forma crítica, sem glorificar autoritarismo, violência ou repressão.</p>
+    </section>
+
+    <section id="filters" class="filters">
+      <label class="search-box">
+        <span class="sr-only">Pesquisar</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Pesquisar temas, conceitos..." autocomplete="off">
+      </label>
+      <label>País
+        <select id="countryFilter">
+          <option>Todos</option>
+          <option>Brasil</option>
+          <option>Argentina</option>
+          <option>Chile</option>
+        </select>
+      </label>
+      <label>Período
+        <select id="periodFilter">
+          <option>Todos</option>
+          <option>1964–1985</option>
+          <option>1976–1983</option>
+          <option>1973–1990</option>
+        </select>
+      </label>
+      <button id="clearFilters" class="secondary-btn">Limpar</button>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <span>EXPLORE POR CONEXÕES</span>
+        <h1>Mapa mental interativo</h1>
+      </div>
+      <small id="visibleCount">8 ramificações visíveis</small>
+    </section>
+
+    <section id="mindMap" class="mind-map" aria-label="Mapa mental sobre ditadura militar">
+      <div class="grid-background"></div>
+      <div class="map-controls">
+        <button id="zoomOut" aria-label="Diminuir zoom">−</button>
+        <button id="resetZoom" aria-label="Restaurar zoom">100%</button>
+        <button id="zoomIn" aria-label="Aumentar zoom">+</button>
+      </div>
+      <div class="map-viewport" id="mapViewport">
+        <div class="map-canvas" id="mapCanvas">
+          <svg id="connections" class="connections" aria-hidden="true"></svg>
+          <button class="center-node" id="centerNode" aria-label="Núcleo: Ditadura Militar">
+            <small>NÚCLEO DE ESTUDO</small>
+            <strong>Ditadura Militar</strong>
+            <span>análise histórica, direitos humanos e redemocratização</span>
+          </button>
+          <div id="topicNodes"></div>
+        </div>
+      </div>
+      <p class="map-help">Arraste o mapa • use +/− para zoom • clique em um ramo</p>
+    </section>
+
+    <section class="case-grid" id="caseGrid"></section>
+
+    <section id="timeline" class="content-section">
+      <div class="section-heading compact">
+        <div><span>LINHA DO TEMPO</span><h2>Marcos para situar o estudo</h2></div>
+        <small id="timelineFilterLabel">filtro atual: Todos</small>
+      </div>
+      <div id="timelineList" class="timeline-list" tabindex="0" aria-label="Linha do tempo"></div>
+      <div id="timelineDetail" class="timeline-detail"></div>
+    </section>
+
+    <section id="comparar" class="content-section">
+      <div class="section-heading compact">
+        <div><span>LEITURA COMPARADA</span><h2>Comparar regimes</h2></div>
+      </div>
+      <div class="compare-selects">
+        <label>Regime A<select id="compareA"></select></label>
+        <label>Regime B<select id="compareB"></select></label>
+      </div>
+      <div id="comparisonGrid" class="comparison-grid"></div>
+    </section>
+
+    <section id="glossario" class="content-section">
+      <div class="section-heading compact">
+        <div><span>CONSULTA RÁPIDA</span><h2>Glossário</h2></div>
+      </div>
+      <label class="glossary-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="glossaryInput" type="search" placeholder="Pesquisar termo...">
+      </label>
+      <div id="glossaryGrid" class="glossary-grid"></div>
+    </section>
+
+    <section class="content-section sources-section">
+      <div class="section-heading compact">
+        <div><span>REFERÊNCIAS</span><h2>Fontes-base</h2></div>
+      </div>
+      <p class="muted">Os dados demonstrativos foram associados a fontes institucionais. Para um trabalho escolar final, amplie a bibliografia de acordo com o recorte escolhido.</p>
+      <div id="sourcesGrid" class="sources-grid"></div>
+    </section>
+
+    <footer>Projeto educacional • acessível por teclado • preferências salvas localmente • sem símbolos de glorificação autoritária</footer>
+  </main>
+
+  <aside id="sidePanel" class="side-panel" aria-hidden="true">
+    <button id="closePanel" class="close-btn" aria-label="Fechar painel">×</button>
+    <div id="panelContent"></div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
